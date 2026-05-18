@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI & Vibe Coding News</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      max-width: 860px;
+      margin: 0 auto 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6ee7f7, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      margin-top: 0.75rem;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .updated {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: #64748b;
+      letter-spacing: 0.5px;
+    }
+
+    /* Tabs */
+    .tabs {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 0.25rem;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.4rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #64748b;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      margin-bottom: -1px;
+    }
+
+    .tab-btn:hover { color: #cbd5e1; }
+
+    .tab-btn.active {
+      color: #a78bfa;
+      border-bottom-color: #a78bfa;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* News list */
+    .news-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .news-item {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .news-item:hover {
+      background: #263349;
+      border-color: #475569;
+    }
+
+    .badge {
+      flex-shrink: 0;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-top: 0.1rem;
+    }
+
+    .badge-vibe {
+      background: rgba(167, 139, 250, 0.15);
+      color: #a78bfa;
+      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    .badge-ai {
+      background: rgba(110, 231, 247, 0.12);
+      color: #6ee7f7;
+      border: 1px solid rgba(110, 231, 247, 0.25);
+    }
+
+    .news-content { flex: 1; min-width: 0; }
+
+    .news-title a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .news-title a:hover {
+      color: #a78bfa;
+      text-decoration: underline;
+    }
+
+    .news-meta {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.3rem;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .news-meta .source { color: #94a3b8; }
+
+    .index-num {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      color: #334155;
+      font-weight: 600;
+      min-width: 1.4rem;
+      text-align: right;
+      margin-top: 0.2rem;
+    }
+
+    .empty-note {
+      color: #475569;
+      font-size: 0.88rem;
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    footer {
+      max-width: 860px;
+      margin: 2.5rem auto 0;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AI &amp; Vibe Coding News</h1>
+  <p>
+    A curated weekly digest of the latest developments in Artificial Intelligence and Vibe Coding —
+    covering new tools, research breakthroughs, industry moves, and the evolving world of AI-assisted development.
+  </p>
+  <span class="updated">Last updated: May 18, 2026</span>
+</header>
+
+<div class="tabs">
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('latest', this)">Latest</button>
+    <button class="tab-btn" onclick="switchTab('older', this)">Older</button>
+  </div>
+
+  <!-- LATEST TAB (max 20 items, newest first) -->
+  <div id="tab-latest" class="tab-panel active">
+    <ul class="news-list">
+
+      <li class="news-item">
+        <span class="index-num">1</span>
+        <span class="badge badge-ai">AI</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://www.marketingprofs.com/opinions/2026/54786/ai-update-may-15-2026-ai-news-and-views-from-the-past-week" target="_blank">AI Update, May 15, 2026: AI News and Views From the Past Week</a></div>
+          <div class="news-meta"><span>May 15, 2026</span><span class="source">MarketingProfs</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">2</span>
+        <span class="badge badge-vibe">Vibe</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://techcrunch.com/2026/05/14/lovable-just-backed-a-company-thats-looking-to-bring-vibe-coding-to-hardware/" target="_blank">Lovable just backed a company that's looking to bring vibe coding to hardware</a></div>
+          <div class="news-meta"><span>May 14, 2026</span><span class="source">TechCrunch</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">3</span>
+        <span class="badge badge-ai">AI</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://www.marketingprofs.com/opinions/2026/54655/ai-update-may-8-2026-ai-news-and-views-from-the-past-week" target="_blank">AI Update, May 8, 2026: AI News and Views From the Past Week</a></div>
+          <div class="news-meta"><span>May 8, 2026</span><span class="source">MarketingProfs</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">4</span>
+        <span class="badge badge-ai">AI</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://blogs.microsoft.com/on-the-issues/2026/05/07/the-state-of-global-ai-diffusion-in-2026/" target="_blank">The State of Global AI Diffusion in 2026</a></div>
+          <div class="news-meta"><span>May 7, 2026</span><span class="source">Microsoft On the Issues</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">5</span>
+        <span class="badge badge-ai">AI</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://www.marketingprofs.com/opinions/2026/54640/ai-update-may-1-2026-ai-news-and-views-from-the-past-week" target="_blank">AI Update, May 1, 2026: AI News and Views From the Past Week</a></div>
+          <div class="news-meta"><span>May 1, 2026</span><span class="source">MarketingProfs</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">6</span>
+        <span class="badge badge-ai">AI</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://imfounder.com/science-tech/ai/ai-updates-may-2026/" target="_blank">7 Explosive AI Updates in May 2026 That Every Founder Must Know</a></div>
+          <div class="news-meta"><span>May 2026</span><span class="source">imFounder</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">7</span>
+        <span class="badge badge-ai">AI</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://llm-stats.com/llm-updates" target="_blank">AI Updates Today (May 2026) – Latest AI Model Releases</a></div>
+          <div class="news-meta"><span>May 2026</span><span class="source">LLM Stats</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">8</span>
+        <span class="badge badge-ai">AI</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://llm-stats.com/ai-news" target="_blank">LLM News Today (May 2026) – AI Model Releases</a></div>
+          <div class="news-meta"><span>May 2026</span><span class="source">LLM Stats</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">9</span>
+        <span class="badge badge-ai">AI</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://blog.mean.ceo/ai-news-may-2026/" target="_blank">AI News | May, 2026 (Startup Edition)</a></div>
+          <div class="news-meta"><span>May 2026</span><span class="source">Mean CEO</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">10</span>
+        <span class="badge badge-ai">AI</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://www.crescendo.ai/news/latest-ai-news-and-updates" target="_blank">Agentic AI News + AI Breakthroughs + AI Developments 2026</a></div>
+          <div class="news-meta"><span>May 2026</span><span class="source">Crescendo AI</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">11</span>
+        <span class="badge badge-vibe">Vibe</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://techcrunch.com/2026/04/28/lovable-launches-its-vibe-coding-app-on-ios-and-android/" target="_blank">Lovable launches its vibe-coding app on iOS and Android</a></div>
+          <div class="news-meta"><span>April 28, 2026</span><span class="source">TechCrunch</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">12</span>
+        <span class="badge badge-vibe">Vibe</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://news.harvard.edu/gazette/story/2026/04/vibe-coding-may-offer-insight-into-our-ai-future/" target="_blank">'Vibe Coding' May Offer Insight Into Our AI Future</a></div>
+          <div class="news-meta"><span>April 2026</span><span class="source">Harvard Gazette</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">13</span>
+        <span class="badge badge-vibe">Vibe</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://thenewstack.io/vibe-coding-could-cause-catastrophic-explosions-in-2026/" target="_blank">Vibe Coding Could Cause Catastrophic 'Explosions' in 2026</a></div>
+          <div class="news-meta"><span>2026</span><span class="source">The New Stack</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">14</span>
+        <span class="badge badge-vibe">Vibe</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://thenewstack.io/vibe-coding-ceos-executives-ai-agents/" target="_blank">Meet the Executives Vibe-Coding Their Own Tools</a></div>
+          <div class="news-meta"><span>2026</span><span class="source">The New Stack</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">15</span>
+        <span class="badge badge-vibe">Vibe</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://www.hostinger.com/blog/vibe-coding-statistics" target="_blank">Vibe Coding Statistics 2026: Adoption, Productivity, and Security Data</a></div>
+          <div class="news-meta"><span>2026</span><span class="source">Hostinger</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">16</span>
+        <span class="badge badge-vibe">Vibe</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://www.keywordsstudios.com/en/about-us/news-events/news/the-state-of-vibe-coding-a-2026-strategic-blueprint/" target="_blank">The State of Vibe Coding: A 2026 Strategic Blueprint</a></div>
+          <div class="news-meta"><span>2026</span><span class="source">Keywords Studios</span></div>
+        </div>
+      </li>
+
+      <li class="news-item">
+        <span class="index-num">17</span>
+        <span class="badge badge-vibe">Vibe</span>
+        <div class="news-content">
+          <div class="news-title"><a href="https://en.wikipedia.org/wiki/Vibe_coding" target="_blank">Vibe Coding — Overview &amp; History</a></div>
+          <div class="news-meta"><span>Reference</span><span class="source">Wikipedia</span></div>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- OLDER TAB (items 21+) -->
+  <div id="tab-older" class="tab-panel">
+    <ul class="news-list" id="older-list">
+      <li class="empty-note">No older items yet — they will appear here once more than 20 articles are collected.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>Updated weekly by an automated AI agent &nbsp;·&nbsp; Sources: TechCrunch, MarketingProfs, Microsoft, Harvard Gazette, The New Stack, Hostinger, and more.</footer>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
